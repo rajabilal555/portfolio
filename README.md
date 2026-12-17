@@ -46,7 +46,7 @@ The site is a static `dist/` served as Worker assets; no adapter is needed. The 
 | Production branch | `main` |
 | Build command | `pnpm run build` |
 | Deploy command (production only) | `npx wrangler deploy` |
-| Version / Preview command (other branches) | `npx wrangler versions upload`, or `npx wrangler preview` after switching to Worker Previews |
+| Version / Preview command (other branches) | `npx wrangler versions upload`, or `npx wrangler preview` (needs `"previews": {}` in `wrangler.jsonc`) |
 
 Never set the version or preview command to `wrangler deploy`: that publishes every PR branch to the production domain.
 
