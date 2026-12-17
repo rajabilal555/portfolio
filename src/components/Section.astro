@@ -1,19 +1,16 @@
 ---
 interface Props {
   id: string;
-  index: string;
   title: string;
-  aside?: string;
-  href?: string;
+  link?: { href: string; label: string };
 }
-const { id, index, title, aside, href } = Astro.props;
+const { id, title, link } = Astro.props;
 ---
 
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
   <header class="section__head">
-    <span class="section__index">{index}</span>
     <h2 id={`${id}-title`}>{title}</h2>
-    {aside && <span class="section__aside">{href ? <a href={href}>{aside}</a> : aside}</span>}
+    {link && <a class="link" href={link.href}>{link.label}</a>}
   </header>
   <slot />
 </section>

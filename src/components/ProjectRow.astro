@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, tagline, tags, links } = project.data;
+const [primary, ...rest] = links;
+---
+
+<li data-tags={tags.join('|')}>
+  <article class="work-row">
+    <div>
+      <h3>{primary ? <a href={primary.url} rel="noopener">{title}</a> : title}</h3>
+      <p class="work-row__sub">{tagline}</p>
+    </div>
+    <p class="work-row__tech">{tags.join(', ')}</p>
+    <p class="work-row__links">
+      {
+        links.length === 0 ? (
+          'Client work'
+        ) : (
+          <>
+            <a class="link" href={primary.url} rel="noopener">{primary.label}</a>
+            {rest.map((l) => <a class="link" href={l.url} rel="noopener">{l.label}</a>)}
+          </>
+        )
+      }
+    </p>
+  </article>
+</li>

@@ -63,6 +63,7 @@ const achievements = defineCollection({
     year: z.string().optional(),
     metric: z.string().optional(),
     url: z.string().url().optional(),
+    urlLabel: z.string().optional(),
   }),
 });
 

@@ -18,10 +18,10 @@ const { label, posts } = Astro.props;
 <BaseLayout title={`#${label}`} description={`Posts tagged ${label}.`}>
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow"><a href="/blog">← All posts</a></p>
-      <h1 class="page-title">#{label}</h1>
+      <h1>#{label}</h1>
+      <p><a class="link" href="/blog">All posts</a></p>
     </header>
-    <ul class="posts" style="margin-top:2rem">
+    <ul class="posts">
       {posts.map((post) => (
         <li>
           <a class="post-row" href={`/blog/${post.id}`}>

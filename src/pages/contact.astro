@@ -13,13 +13,12 @@ const channels = [
 <BaseLayout title="Contact" description={`Get in touch with ${site.name}.`}>
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Contact</p>
-      <h1 class="page-title">Let's <span class="serif accent">talk</span>.</h1>
-      <p>I'm looking for a full-time role. Email is the fastest path; I'm based in {site.location} and open to remote work or relocation.</p>
+      <h1>Let's <span class="em">talk</span>.</h1>
+      <p>I'm looking for a full-time role. Email is the fastest way to reach me. I'm based in {site.location} and open to remote work or relocation.</p>
     </header>
 
     <nav class="contact-links" aria-label="Ways to reach me">
-      {channels.map((c) => <a href={c.href} rel="noopener"><strong>{c.label}</strong><span>{c.hint} ↗</span></a>)}
+      {channels.map((c) => <a href={c.href} rel="noopener"><strong>{c.label}</strong><span>{c.hint}</span></a>)}
     </nav>
   </div>
 </BaseLayout>

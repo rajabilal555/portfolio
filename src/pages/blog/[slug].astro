@@ -21,22 +21,21 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
   <div class="progress" id="progress" aria-hidden="true"></div>
 
   <article class="article" data-pagefind-body>
-    <a class="back" href="/blog">← All posts</a>
-    <div class="article__meta">
-      <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-      <span>·</span>
-      <span>{readingTime(post.body)} min read</span>
-      {updatedDate && <span>· updated {formatDate(updatedDate)}</span>}
-    </div>
+    <a class="back" href="/blog">← Writing</a>
+    <p class="article__meta">
+      <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>{' '}
+      · {readingTime(post.body)} min read
+      {updatedDate && <> · updated {formatDate(updatedDate)}</>}
+    </p>
     <h1 data-pagefind-meta="title">{title}</h1>
     <p class="article__lede">{description}</p>
-    {tags.length > 0 && <div class="tags" style="margin-top:1.25rem">{tags.map((t) => <a class="tag" href={`/blog/tags/${slugify(t)}`}>#{t}</a>)}</div>}
+    {tags.length > 0 && <p class="tags">{tags.map((t) => <a class="tag" href={`/blog/tags/${slugify(t)}`}>#{t}</a>)}</p>}
 
     {
       toc.length > 1 && (
         <nav class="toc" aria-label="On this page" data-pagefind-ignore>
           <details open>
-            <summary class="eyebrow">On this page</summary>
+            <summary>On this page</summary>
             <ol>
               {toc.map((h) => (
                 <li class:list={{ 'toc__sub': h.depth === 3 }}>
@@ -51,10 +50,10 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
 
     <div class="prose"><Content /></div>
 
-    <nav class="pager" aria-label="More posts">
+    {(newer || older) && <nav class="pager" aria-label="More posts">
       {newer && <a href={`/blog/${newer.id}`}><small>← Newer</small>{newer.data.title}</a>}
       {older && <a href={`/blog/${older.id}`}><small>Older →</small>{older.data.title}</a>}
-    </nav>
+    </nav>}
   </article>
 
   <script>

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectRow from '../components/ProjectRow.astro';
 import { getProjects, getSite } from '../lib/site';
 
 const site = await getSite();
@@ -8,33 +8,30 @@ const projects = await getProjects();
 const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
 ---
 
-<BaseLayout title="Work" description={`Projects built by ${site.name}: mobile apps, web platforms, CLI tools and infrastructure.`}>
+<BaseLayout title="Work" description={`Projects built by ${site.name}: mobile apps, web platforms, developer tools and infrastructure.`}>
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Work · {projects.length} projects</p>
-      <h1 class="page-title">Things I've <span class="serif accent">built</span>.</h1>
-      <p>Mobile apps, web platforms, developer tools and the infrastructure under them. Client work is marked private.</p>
+      <h1>Things I've <span class="em">built</span>.</h1>
+      <p>Mobile apps, web platforms, developer tools and the infrastructure under them. Client projects are marked.</p>
     </header>
 
     <div class="filters" role="group" aria-label="Filter projects by technology">
-      <button class="tag" type="button" aria-pressed="true" data-filter="all">All</button>
-      {tags.map((tag) => <button class="tag" type="button" aria-pressed="false" data-filter={tag}>{tag}</button>)}
+      <button type="button" aria-pressed="true" data-filter="all">All</button>
+      {tags.map((tag) => <button type="button" aria-pressed="false" data-filter={tag}>{tag}</button>)}
     </div>
 
-    <div class="projects" style="margin-top:1.5rem">
-      {projects.map((project) => <ProjectCard project={project} />)}
-    </div>
+    <ul class="work">{projects.map((project) => <ProjectRow project={project} />)}</ul>
   </div>
 
   <script>
     const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-    const cards = document.querySelectorAll<HTMLElement>('.project');
+    const items = document.querySelectorAll<HTMLElement>('.work > li');
     buttons.forEach((btn) =>
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter!;
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        cards.forEach((card) => {
-          card.hidden = filter !== 'all' && !card.dataset.tags!.split('|').includes(filter);
+        items.forEach((item) => {
+          item.hidden = filter !== 'all' && !item.dataset.tags!.split('|').includes(filter);
         });
       }),
     );

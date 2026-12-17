@@ -1,48 +1,56 @@
-/* Design tokens — dark is the default, light overrides below. */
+/* Hallmark · audit pass · genre: modern-minimal · theme: custom (ink + single lime accent, Geist + Newsreader for reading)
+ * paper dark / display grotesk-sans / accent chromatic-green
+ * Dark is the default; light overrides below. Accent is used for the primary button,
+ * link hover, markers and code highlights only. */
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: oklch(14% 0.012 270);
-  --bg-2: oklch(18% 0.014 270);
-  --bg-3: oklch(23% 0.016 270);
-  --ink: oklch(96% 0.006 270);
-  --ink-2: oklch(76% 0.012 270);
-  --muted: oklch(60% 0.014 270);
-  --line: oklch(28% 0.016 270);
-  --line-2: oklch(38% 0.02 270);
-  --accent: oklch(88% 0.21 130);
-  --accent-text: oklch(88% 0.21 130);
-  --accent-ink: oklch(18% 0.04 130);
-  --accent-soft: oklch(88% 0.21 130 / 0.1);
-  --glow: oklch(88% 0.21 130 / 0.14);
+  --color-paper: oklch(15% 0.012 270);
+  --color-paper-2: oklch(19% 0.014 270);
+  --color-paper-3: oklch(24% 0.016 270);
+  --color-ink: oklch(95% 0.006 270);
+  --color-ink-2: oklch(78% 0.012 270);
+  --color-muted: oklch(66% 0.014 270);
+  --color-rule: oklch(30% 0.016 270);
+  --color-accent: oklch(88% 0.2 130);
+  --color-accent-text: oklch(86% 0.19 130);
+  --color-accent-ink: oklch(18% 0.04 130);
+  --color-accent-soft: oklch(88% 0.2 130 / 0.1);
 }
 
 [data-theme='light'] {
   color-scheme: light;
-  --bg: oklch(98.5% 0.004 100);
-  --bg-2: oklch(96% 0.006 100);
-  --bg-3: oklch(92% 0.008 100);
-  --ink: oklch(20% 0.02 270);
-  --ink-2: oklch(40% 0.02 270);
-  --muted: oklch(52% 0.02 270);
-  --line: oklch(88% 0.008 100);
-  --line-2: oklch(78% 0.012 100);
-  --accent: oklch(88% 0.21 130);
-  --accent-text: oklch(46% 0.16 140);
-  --accent-ink: oklch(18% 0.04 130);
-  --accent-soft: oklch(70% 0.18 135 / 0.14);
-  --glow: oklch(88% 0.21 130 / 0.3);
+  --color-paper: oklch(98.5% 0.004 100);
+  --color-paper-2: oklch(96% 0.006 100);
+  --color-paper-3: oklch(92% 0.008 100);
+  --color-ink: oklch(20% 0.02 270);
+  --color-ink-2: oklch(38% 0.02 270);
+  --color-muted: oklch(48% 0.02 270);
+  --color-rule: oklch(88% 0.008 100);
+  --color-accent: oklch(88% 0.2 130);
+  --color-accent-text: oklch(44% 0.15 140);
+  --color-accent-ink: oklch(18% 0.04 130);
+  --color-accent-soft: oklch(70% 0.18 135 / 0.16);
 }
 
 :root {
-  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-reading: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-code: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --radius: 0.75rem;
-  --radius-lg: 1.25rem;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --page: 68rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6.5rem;
+
+  --radius: 0.375rem;
+  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 30 2, 60 11, 100 6 S 170 3, 198 7' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --page: 66rem;
   --measure: 66ch;
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
 }

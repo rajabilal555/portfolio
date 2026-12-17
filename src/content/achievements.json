@@ -15,7 +15,8 @@
     "id": "03-php-base",
     "title": "Published php-base to Docker Hub and GHCR",
     "detail": "A FrankenPHP base image for single-container Laravel apps, built for amd64 and arm64.",
-    "url": "https://hub.docker.com/r/rajabilal555/php-base"
+    "url": "https://hub.docker.com/r/rajabilal555/php-base",
+    "urlLabel": "Docker Hub"
   },
   {
     "id": "04-cgpa",

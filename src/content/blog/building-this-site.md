@@ -11,8 +11,8 @@ This portfolio is a static site. Every page — projects, experience, and the po
 
 ## The stack
 
-- **Astro** renders everything to plain HTML. There is no client-side framework; the only JavaScript is a command palette, a theme toggle and a reading-progress bar.
-- **Content collections** give each kind of content a typed schema. A project without a `tagline` fails the build instead of shipping a blank card.
+- **Astro** renders everything to plain HTML. There is no client-side framework; the only JavaScript is small: a search palette, a theme toggle, project filters, copy buttons and a reading-progress bar.
+- **Content collections** give each kind of content a typed schema. A project without a `tagline` fails the build instead of shipping a blank row.
 - **Cloudflare Pages** serves the `dist/` folder from the edge.
 
 ## Adding a post

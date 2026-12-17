@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-17",
+    "macrostructure": "Long Document",
+    "theme": "custom",
+    "theme_axes": "dark / grotesk-sans / chromatic-green",
+    "vibe": "ink and one lime accent",
+    "enrichment": "none",
+    "nav": "N1b",
+    "footer": "Ft2",
+    "brief": "unslop audit pass: remove chrome, italics, eyebrows, glow, cards, chips"
+  },
+  {
     "date": "2026-08-08",
     "macrostructure": "Bento Grid",
     "theme": "custom",

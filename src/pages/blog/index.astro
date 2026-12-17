@@ -10,24 +10,23 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 <BaseLayout title="Blog" description={`Writing by ${site.name} on software, mobile and infrastructure.`}>
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Blog · <a href="/rss.xml">RSS</a></p>
-      <h1 class="page-title">Notes from the <span class="serif accent">terminal</span>.</h1>
-      <p>Things I learn while building — written down so I remember them and you don't have to rediscover them.</p>
+      <h1>Notes from the <span class="em">terminal</span>.</h1>
+      <p>Notes on mobile, web and infrastructure work. <a class="link" href="/rss.xml">RSS feed</a>.</p>
     </header>
 
     {
       tags.length > 0 && (
-        <div class="tags" style="margin-top:2rem">
+        <p class="tags" style="margin-bottom:1.5rem">
           {tags.map((tag) => <a class="tag" href={`/blog/tags/${slugify(tag)}`}>#{tag}</a>)}
-        </div>
+        </p>
       )
     }
 
     {
       posts.length === 0 ? (
-        <p class="empty" style="margin-top:3rem">No posts yet.</p>
+        <p class="empty">No posts yet.</p>
       ) : (
-        <ul class="posts" style="margin-top:2rem">
+        <ul class="posts">
           {posts.map((post) => (
             <li>
               <a class="post-row" href={`/blog/${post.id}`}>
