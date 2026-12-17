@@ -1,6 +1,6 @@
 # rbpx.dev
 
-Personal site for [Bilal Pervez](https://rbpx.dev). Static Astro, Markdown content, deployed to Cloudflare Pages.
+Personal site for [Bilal Pervez](https://rbpx.dev). Static Astro, Markdown content, deployed with Cloudflare Workers Builds.
 
 ## Edit content
 
@@ -37,22 +37,25 @@ Add `src/content/blog/<slug>.md`. Beyond standard markdown:
 
 ## Deploy
 
-### Cloudflare Pages (Git)
+### Cloudflare Workers Builds (Git)
 
-1. Create a Pages project from this repo, production branch `main`.
-2. Build command: `pnpm build`
-3. Output directory: `dist`
-4. Node version: `22` (see `.node-version`)
-5. Add custom domain `rbpx.dev` (and `www` if you want it).
+The site is a static `dist/` served as Worker assets; no adapter is needed. The Worker is named `portfolio` (must match `name` in `wrangler.jsonc`).
 
-No `@astrojs/cloudflare` adapter — this is a static `dist/` site.
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Build command | `pnpm run build` |
+| Deploy command (production only) | `npx wrangler deploy` |
+| Version / Preview command (other branches) | `npx wrangler versions upload`, or `npx wrangler preview` (needs `"previews": {}` in `wrangler.jsonc`) |
 
-### Wrangler (optional)
+Never set the version or preview command to `wrangler deploy`: that publishes every PR branch to the production domain.
+
+Pin the pnpm version through `packageManager` in `package.json` (Cloudflare defaults to pnpm 9).
+
+### Manual deploy (optional)
 
 ```sh
 pnpm build && npx wrangler deploy
 ```
-
-`wrangler.jsonc` serves `./dist` as static assets.
 
 The live Laravel site on CapRover (`tekki.dev`, `production` branch) is unchanged until you retire it.
