@@ -1,0 +1,16 @@
+---
+// Inline lucide icon: one set, one size, one stroke. Reads the SVG at build time.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+interface Props {
+  name: string;
+  size?: number;
+}
+const { name, size = 16 } = Astro.props;
+const require = createRequire(import.meta.url);
+const dir = require.resolve('lucide-static/package.json').replace('package.json', 'icons/');
+const inner = readFileSync(`${dir}${name}.svg`, 'utf8').match(/<svg[^>]*>([\s\S]*)<\/svg>/)![1];
+---
+
+<svg class="icon" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={inner} />

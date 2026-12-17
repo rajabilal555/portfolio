@@ -20,9 +20,6 @@ importers:
       '@fontsource/geist':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/instrument-serif':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -32,6 +29,9 @@ importers:
       astro:
         specifier: ^7.2.0
         version: 7.2.0(@astrojs/markdown-remark@7.4.0)(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)(@types/node@24.13.3)(jiti@2.7.0)(yaml@2.9.1)
+      lucide-static:
+        specifier: ^1.94.0
+        version: 1.94.0
       rehype-autolink-headings:
         specifier: ^7.1.0
         version: 7.1.0
@@ -386,9 +386,6 @@ packages:
 
   '@fontsource/geist@5.3.1':
     resolution: {integrity: sha512-6qMzazwZ7/0dEGlaMOdLrTa79YpWIEs/OLQ7OOD2K2dSnAguZj08gcVa6/6rviX7Gp+OLMaUYRpA8xnW37A0+w==}
-
-  '@fontsource/instrument-serif@5.3.1':
-    resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1370,6 +1367,9 @@ packages:
   lru-cache@11.5.2:
     resolution: {integrity: sha512-4pfM1Ff0x50o0tQwb5ucw/RzNyD0/YJME6IVcStalZuMWxdt3sR3huStTtxz4PUmvZfRguvDejasvQ2kifR11g==}
     engines: {node: 20 || >=22}
+
+  lucide-static@1.94.0:
+    resolution: {integrity: sha512-g/BZwgqPboPZwtf7CUJgHCK//zBBzVB4xbFRSBEgY6vad5fFY+YkgIWvRtsxQHnW8QM1WlAkrL/wD48xk8QmuQ==}
 
   magic-string@1.1.0:
     resolution: {integrity: sha512-kS3VHe0nEPST2saQV4Rbkchcd3UBRkVTQHo1D3h/ZTwFDhai/mfKkmtPAtD129EOI7K3HlHIsFOt0WrI2/oU9g==}
@@ -2381,8 +2381,6 @@ snapshots:
     optional: true
 
   '@fontsource/geist@5.3.1': {}
-
-  '@fontsource/instrument-serif@5.3.1': {}
 
   '@img/colour@1.1.0':
     optional: true
@@ -3430,6 +3428,8 @@ snapshots:
   longest-streak@3.1.0: {}
 
   lru-cache@11.5.2: {}
+
+  lucide-static@1.94.0: {}
 
   magic-string@1.1.0:
     dependencies:

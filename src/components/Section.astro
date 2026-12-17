@@ -1,19 +1,26 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
   id: string;
-  index: string;
   title: string;
   aside?: string;
   href?: string;
 }
-const { id, index, title, aside, href } = Astro.props;
+const { id, title, aside, href } = Astro.props;
 ---
 
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
   <header class="section__head">
-    <span class="section__index">{index}</span>
-    <h2 id={`${id}-title`}>{title}</h2>
-    {aside && <span class="section__aside">{href ? <a href={href}>{aside}</a> : aside}</span>}
+    <h2 id={`${id}-title`}><span class="section__prefix" aria-hidden="true">~/</span>{title}</h2>
+    {
+      aside && href && (
+        <a class="section__aside" href={href}>
+          {aside}
+          <Icon name="arrow-right" />
+        </a>
+      )
+    }
   </header>
   <slot />
 </section>

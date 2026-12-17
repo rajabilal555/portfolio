@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Icon from '../components/Icon.astro';
+import { achievementIcons } from '../lib/icons';
 import {
   formatDate,
   formatRange,
@@ -27,16 +29,21 @@ const jobs = await Promise.all(
 );
 
 const years = new Date().getFullYear() - site.since;
-const stats = [
-  { value: `${years}+`, label: 'Years shipping software' },
-  ...site.stats,
-];
+const spotlight = featured.find((p) => p.data.spotlight) ?? featured[0];
+const more = featured.filter((p) => p !== spotlight);
+const facts = [
+  { icon: 'map-pin', label: 'Based in', value: site.location },
+  { icon: 'briefcase', label: 'Now', value: 'Flutter engineer at Carly' },
+  { icon: 'layers', label: 'Experience', value: `${years} years shipping software` },
+  { icon: 'boxes', label: 'Delivered', value: site.stats[0]?.label ? `${site.stats[0].value} ${site.stats[0].label.toLowerCase()}` : '' },
+  { icon: 'graduation-cap', label: 'Education', value: 'BS Computer Science, CGPA 3.78' },
+].filter((f) => f.value);
 ---
 
 <BaseLayout>
   <div class="wrap">
     <section class="hero" aria-labelledby="hero-title">
-      <div>
+      <div class="hero__copy">
         {
           site.availability && (
             <p class="status">
@@ -47,56 +54,56 @@ const stats = [
         }
         <h1 id="hero-title">
           {site.first_name} {site.last_name},<br />
-          <span class="serif">full-stack</span> engineer.
+          <span class="hl">full-stack</span> engineer
         </h1>
         <p class="hero__lede">{site.lede}</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href={`mailto:${site.email}`}>Hire me →</a>
-          <a class="btn" href="/work">See my work</a>
-          {site.resume && <a class="btn" href={site.resume}>Résumé</a>}
+          <a class="btn btn--primary" href={`mailto:${site.email}`}>
+            <Icon name="mail" />
+            Hire me
+          </a>
+          <a class="btn" href="/work">
+            See my work
+            <Icon name="arrow-right" />
+          </a>
         </div>
       </div>
 
-      <div class="terminal" aria-hidden="true">
-        <div class="terminal__bar">
-          <i></i><i></i><i></i>
-          <span>~/{site.nick}</span>
-        </div>
-        <div class="terminal__body">
-          <div><span class="p">$</span> whoami</div>
-          <div class="o">{site.name.toLowerCase()} · {site.location}</div>
-          <div><span class="p">$</span> cat stack.txt</div>
-          <div class="o">flutter · laravel · next.js · docker</div>
-          <div><span class="p">$</span> git log --since={site.since} | wc -l</div>
-          <div class="o">{years} years of shipping</div>
-          <div><span class="p">$</span> <span class="caret"></span></div>
-        </div>
-      </div>
+      <dl class="facts">
+        {
+          facts.map((f) => (
+            <div>
+              <dt><Icon name={f.icon} />{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </section>
 
-    <dl class="stats" data-reveal>
-      {stats.map((s) => <div><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
-    </dl>
-
-    <Section id="work" index="01" title="Selected work" aside="All projects →" href="/work">
+    <Section id="work" title="Selected work" aside="All projects" href="/work">
+      {spotlight && <ProjectCard project={spotlight} spotlight />}
       <div class="projects">
-        {featured.map((project) => <div data-reveal><ProjectCard project={project} /></div>)}
+        {more.map((project) => <ProjectCard project={project} />)}
       </div>
     </Section>
 
-    <Section id="experience" index="02" title="Experience">
+    <Section id="experience" title="Experience">
       <div class="timeline">
         {
           jobs.map(({ entry, Content }) => (
-            <article class="job" data-reveal>
+            <article class="job" data-current={entry.data.current || undefined}>
               <div class="job__when">
                 <strong>{formatRange(entry.data.start, entry.data.end, entry.data.current)}</strong>
                 {entry.data.kind === 'education' ? 'Education' : entry.data.current ? 'Current' : 'Past'}
               </div>
               <div>
-                <h3>{entry.data.title} <span>· {entry.data.company}</span></h3>
+                <h3>
+                  <Icon name={entry.data.kind === 'education' ? 'graduation-cap' : 'briefcase'} />
+                  <span>{entry.data.title} <span class="job__co">· {entry.data.company}</span></span>
+                </h3>
                 <div class="job__body"><Content /></div>
-                <div class="tags">{entry.data.stack.map((s) => <span class="tag">{s}</span>)}</div>
+                <p class="tech">{entry.data.stack.join(" · ")}</p>
               </div>
             </article>
           ))
@@ -104,41 +111,44 @@ const stats = [
       </div>
     </Section>
 
-    <Section id="highlights" index="03" title="Highlights">
-      <div class="wins">
+    <Section id="highlights" title="Highlights">
+      <ul class="wins">
         {
-          achievements.map((a) => (
-            <article class="win" data-reveal>
-              {a.data.metric && <span class="win__metric">{a.data.metric}</span>}
-              <h3>{a.data.title}</h3>
-              <p>{a.data.detail}</p>
-              {a.data.url && <a href={a.data.url} rel="noopener">View ↗</a>}
-            </article>
+          achievements.map((a, i) => (
+            <li class="win">
+              <span class="win__icon"><Icon name={achievementIcons[i % achievementIcons.length]} size={18} /></span>
+              <div>
+                <h3>{a.data.title}</h3>
+                <p>{a.data.detail}</p>
+              </div>
+              {a.data.year && <span class="win__year">{a.data.year}</span>}
+              {a.data.url && <a class="win__link stretch" href={a.data.url} rel="noopener" aria-label={`${a.data.title} (opens in a new tab)`}><Icon name="arrow-up-right" /></a>}
+            </li>
           ))
         }
-      </div>
+      </ul>
     </Section>
 
-    <Section id="stack" index="04" title="Toolbox">
-      <div class="skills">
+    <Section id="stack" title="Toolbox">
+      <dl class="skills">
         {
           skillGroups.map(({ group, names }) => (
-            <div data-reveal>
-              <h3 class="eyebrow">{group}</h3>
-              <div class="tags" style="margin-top:.9rem">{names.map((n) => <span class="tag">{n}</span>)}</div>
+            <div>
+              <dt>{group}</dt>
+              <dd>{names.join(' · ')}</dd>
             </div>
           ))
         }
-      </div>
+      </dl>
     </Section>
 
     {
       posts.length > 0 && (
-        <Section id="writing" index="05" title="Writing" aside="All posts →" href="/blog">
+        <Section id="writing" title="Writing" aside="All posts" href="/blog">
           <ul class="posts">
             {
               posts.map((post) => (
-                <li data-reveal>
+                <li>
                   <a class="post-row" href={`/blog/${post.id}`}>
                     <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
                     <div>
@@ -155,11 +165,14 @@ const stats = [
       )
     }
 
-    <section class="cta" data-reveal aria-labelledby="cta-title">
-      <h2 id="cta-title">Have a role or a product <span class="serif">in mind?</span></h2>
+    <section class="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Have a role or a product <span class="hl">in mind?</span></h2>
       <p>I'm looking for a full-time engineering role. Email is the fastest way to reach me.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="btn btn--primary" href={`mailto:${site.email}`}>
+          <Icon name="mail" />
+          {site.email}
+        </a>
         <a class="btn" href="/contact">Other ways to reach me</a>
       </div>
     </section>

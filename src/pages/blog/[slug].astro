@@ -36,7 +36,7 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
       toc.length > 1 && (
         <nav class="toc" aria-label="On this page" data-pagefind-ignore>
           <details open>
-            <summary class="eyebrow">On this page</summary>
+            <summary class="crumb">On this page</summary>
             <ol>
               {toc.map((h) => (
                 <li class:list={{ 'toc__sub': h.depth === 3 }}>

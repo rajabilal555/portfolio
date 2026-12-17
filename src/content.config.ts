@@ -44,6 +44,7 @@ const projects = defineCollection({
     year: z.number().optional(),
     tags: z.array(z.string()),
     featured: z.boolean().default(false),
+    spotlight: z.boolean().default(false),
     order: z.number(),
     links: z.array(link).default([]),
   }),

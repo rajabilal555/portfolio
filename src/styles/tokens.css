@@ -1,48 +1,47 @@
-/* Design tokens — dark is the default, light overrides below. */
+/* Design tokens — ink ramp (cool, night-time) with one cyan accent. Dark is the default. */
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: oklch(14% 0.012 270);
-  --bg-2: oklch(18% 0.014 270);
-  --bg-3: oklch(23% 0.016 270);
-  --ink: oklch(96% 0.006 270);
-  --ink-2: oklch(76% 0.012 270);
-  --muted: oklch(60% 0.014 270);
-  --line: oklch(28% 0.016 270);
-  --line-2: oklch(38% 0.02 270);
-  --accent: oklch(88% 0.21 130);
-  --accent-text: oklch(88% 0.21 130);
-  --accent-ink: oklch(18% 0.04 130);
-  --accent-soft: oklch(88% 0.21 130 / 0.1);
-  --glow: oklch(88% 0.21 130 / 0.14);
+  --bg: #0b0d14;
+  --bg-2: #11141c;
+  --bg-3: #1a1e28;
+  --ink: #eef0f5;
+  --ink-2: #a3a9b8;
+  --muted: #8089a0;
+  --line: color-mix(in oklab, #eef0f5 9%, transparent);
+  --line-2: color-mix(in oklab, #eef0f5 18%, transparent);
+  --accent: oklch(80% 0.12 220);
+  --accent-text: oklch(80% 0.12 220);
+  --accent-ink: #07080d;
+  --accent-soft: oklch(80% 0.12 220 / 0.12);
 }
 
 [data-theme='light'] {
   color-scheme: light;
-  --bg: oklch(98.5% 0.004 100);
-  --bg-2: oklch(96% 0.006 100);
-  --bg-3: oklch(92% 0.008 100);
-  --ink: oklch(20% 0.02 270);
-  --ink-2: oklch(40% 0.02 270);
-  --muted: oklch(52% 0.02 270);
-  --line: oklch(88% 0.008 100);
-  --line-2: oklch(78% 0.012 100);
-  --accent: oklch(88% 0.21 130);
-  --accent-text: oklch(46% 0.16 140);
-  --accent-ink: oklch(18% 0.04 130);
-  --accent-soft: oklch(70% 0.18 135 / 0.14);
-  --glow: oklch(88% 0.21 130 / 0.3);
+  --bg: #f5f7fa;
+  --bg-2: #ffffff;
+  --bg-3: #eceff4;
+  --ink: #111827;
+  --ink-2: #4b5565;
+  --muted: #68718a;
+  --line: color-mix(in oklab, #111827 10%, transparent);
+  --line-2: color-mix(in oklab, #111827 20%, transparent);
+  --accent: oklch(78% 0.12 220);
+  --accent-text: oklch(48% 0.12 235);
+  --accent-ink: #07080d;
+  --accent-soft: oklch(60% 0.12 230 / 0.12);
 }
 
 :root {
   --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --radius: 0.75rem;
-  --radius-lg: 1.25rem;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* radius: control 8, card 12, panel 16 (inner = outer − padding) */
+  --r-sm: 0.5rem;
+  --r-md: 0.75rem;
+  --r-lg: 1rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --page: 68rem;
-  --measure: 66ch;
+  --measure: 42rem;
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
 }

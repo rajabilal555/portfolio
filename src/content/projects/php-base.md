@@ -6,6 +6,7 @@ tags:
   - FrankenPHP
   - Laravel
 featured: true
+spotlight: true
 order: 10
 links:
   - label: Source
