@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { formatDate, getPosts, readingTime, slugify } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = new Map<string, string>();
+  for (const tag of posts.flatMap((p) => p.data.tags)) tags.set(slugify(tag), tag);
+  return [...tags].map(([slug, label]) => ({
+    params: { tag: slug },
+    props: { label, posts: posts.filter((p) => p.data.tags.some((t) => slugify(t) === slug)) },
+  }));
+}
+
+const { label, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${label}`} description={`Posts tagged ${label}.`}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow"><a href="/blog">← All posts</a></p>
+      <h1 class="page-title">#{label}</h1>
+    </header>
+    <ul class="posts" style="margin-top:2rem">
+      {posts.map((post) => (
+        <li>
+          <a class="post-row" href={`/blog/${post.id}`}>
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            <div><h3>{post.data.title}</h3><p>{post.data.description}</p></div>
+            <span class="post-row__meta">{readingTime(post.body)} min read</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

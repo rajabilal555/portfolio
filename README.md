@@ -9,9 +9,11 @@ Personal site for [Bilal Pervez](https://rbpx.dev). Static Astro, Markdown conte
 | Name, email, socials, about | `src/content/site/profile.md` |
 | Experience | `src/content/experience/*.md` |
 | Projects | `src/content/projects/*.md` |
-| Skills | `src/content/skills.json` |
-| Blog posts | `src/content/blog/*.md` (set `enable_blog: true` in the profile) |
+| Skills (grouped) | `src/content/skills.json` |
+| Blog posts | `src/content/blog/*.md` — frontmatter: `title`, `description`, `pubDate`, `tags`, `draft` |
+| Highlights / achievements | `src/content/achievements.json` |
 | Resume PDF | drop at `public/resume.pdf` and set `resume: /resume.pdf` in the profile |
+| Hiring status pill | `availability` in the profile (remove the line to hide it) |
 
 ## Commands
 

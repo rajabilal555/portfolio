@@ -1,5 +1,6 @@
 ---
 title: nginx-cached-proxy
+tagline: "Drop-in Nginx caching layer, Dockerised"
 tags:
   - Docker
   - Nginx

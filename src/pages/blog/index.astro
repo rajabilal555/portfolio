@@ -1,33 +1,47 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPosts, getSite } from '../../lib/site';
+import { formatDate, getPosts, getSite, readingTime, slugify } from '../../lib/site';
 
 const site = await getSite();
-if (!site.enable_blog) {
-  return Astro.redirect('/');
-}
-
 const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 ---
 
-<BaseLayout title="Blog" description={`Writing from ${site.name}.`}>
-  <h1 class="page-title">Blog</h1>
+<BaseLayout title="Blog" description={`Writing by ${site.name} on software, mobile and infrastructure.`}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Blog · <a href="/rss.xml">RSS</a></p>
+      <h1 class="page-title">Notes from the <span class="serif accent">terminal</span>.</h1>
+      <p>Things I learn while building — written down so I remember them and you don't have to rediscover them.</p>
+    </header>
 
-  {
-    posts.length === 0 ? (
-      <p class="empty">No posts yet.</p>
-    ) : (
-      <ul class="blog-list">
-        {posts.map((post) => (
-          <li>
-            <a href={`/blog/${post.id}`}>
-              <h2>{post.data.title}</h2>
-              <p>{post.data.description}</p>
-              <p class="meta">{post.data.pubDate.toISOString().slice(0, 10)}</p>
-            </a>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+    {
+      tags.length > 0 && (
+        <div class="tags" style="margin-top:2rem">
+          {tags.map((tag) => <a class="tag" href={`/blog/tags/${slugify(tag)}`}>#{tag}</a>)}
+        </div>
+      )
+    }
+
+    {
+      posts.length === 0 ? (
+        <p class="empty" style="margin-top:3rem">No posts yet.</p>
+      ) : (
+        <ul class="posts" style="margin-top:2rem">
+          {posts.map((post) => (
+            <li>
+              <a class="post-row" href={`/blog/${post.id}`}>
+                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                <div>
+                  <h3>{post.data.title}</h3>
+                  <p>{post.data.description}</p>
+                </div>
+                <span class="post-row__meta">{readingTime(post.body)} min read</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
 </BaseLayout>

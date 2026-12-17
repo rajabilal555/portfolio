@@ -1,10 +1,11 @@
 ---
 title: php-base
+tagline: "Single-container FrankenPHP base for Laravel, amd64 + arm64"
 tags:
   - Docker
   - FrankenPHP
   - Laravel
-featured: false
+featured: true
 order: 10
 links:
   - label: Source

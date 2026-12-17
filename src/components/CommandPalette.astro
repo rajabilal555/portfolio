@@ -1,0 +1,99 @@
+---
+import { getPosts, getSite } from '../lib/site';
+
+const site = await getSite();
+const posts = await getPosts();
+
+const items = [
+  { group: 'Go to', label: 'Home', href: '/' },
+  { group: 'Go to', label: 'Work', href: '/work' },
+  { group: 'Go to', label: 'Blog', href: '/blog' },
+  { group: 'Go to', label: 'Contact', href: '/contact' },
+  ...posts.map((p) => ({ group: 'Posts', label: p.data.title, href: `/blog/${p.id}` })),
+  ...site.links.map((l) => ({ group: 'Elsewhere', label: l.name, href: l.url })),
+  ...(site.resume ? [{ group: 'Elsewhere', label: 'Resume (PDF)', href: site.resume }] : []),
+  { group: 'Actions', label: 'Copy email', action: 'copy-email' },
+  { group: 'Actions', label: 'Toggle theme', action: 'theme' },
+];
+---
+
+<dialog id="palette" class="palette" aria-label="Command palette" data-items={JSON.stringify(items)} data-email={site.email}>
+  <form method="dialog" class="palette__box">
+    <input id="palette-input" type="text" placeholder="Jump to…" autocomplete="off" spellcheck="false" aria-label="Search commands" />
+    <ul id="palette-list" role="listbox"></ul>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('palette') as HTMLDialogElement;
+  const input = document.getElementById('palette-input') as HTMLInputElement;
+  const list = document.getElementById('palette-list') as HTMLUListElement;
+  type Item = { group: string; label: string; href?: string; action?: string };
+  const items: Item[] = JSON.parse(dialog.dataset.items ?? '[]');
+  let visible: Item[] = [];
+  let active = 0;
+
+  const toggleTheme = () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  };
+
+  function run(item: Item) {
+    dialog.close();
+    if (item.action === 'theme') return toggleTheme();
+    if (item.action === 'copy-email') return void navigator.clipboard?.writeText(dialog.dataset.email ?? '');
+    if (item.href) {
+      if (item.href.startsWith('http')) window.open(item.href, '_blank', 'noopener');
+      else location.href = item.href;
+    }
+  }
+
+  function render() {
+    const q = input.value.trim().toLowerCase();
+    visible = items.filter((i) => i.label.toLowerCase().includes(q));
+    active = Math.min(active, Math.max(visible.length - 1, 0));
+    list.replaceChildren(
+      ...visible.map((item, idx) => {
+        const li = document.createElement('li');
+        li.role = 'option';
+        li.setAttribute('aria-selected', String(idx === active));
+        li.innerHTML = `<span></span><kbd></kbd>`;
+        li.firstElementChild!.textContent = item.label;
+        li.lastElementChild!.textContent = item.group;
+        li.addEventListener('click', () => run(item));
+        return li;
+      }),
+    );
+  }
+
+  function open() {
+    input.value = '';
+    active = 0;
+    render();
+    dialog.showModal();
+    input.focus();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const typing = /input|textarea/i.test((e.target as HTMLElement).tagName);
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
+      e.preventDefault();
+      dialog.open ? dialog.close() : open();
+    }
+  });
+  document.querySelectorAll('[data-open-palette]').forEach((el) => el.addEventListener('click', open));
+  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+  input.addEventListener('input', () => ((active = 0), render()));
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      active = (active + (e.key === 'ArrowDown' ? 1 : -1) + visible.length) % Math.max(visible.length, 1);
+      render();
+      list.children[active]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (visible[active]) run(visible[active]);
+    }
+  });
+</script>

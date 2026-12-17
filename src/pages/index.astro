@@ -1,158 +1,167 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatRange, getExperience, getProjects, getSite, getSkills } from '../lib/site';
+import Section from '../components/Section.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import {
+  formatDate,
+  formatRange,
+  getAchievements,
+  getExperience,
+  getPosts,
+  getProjects,
+  getSite,
+  getSkillGroups,
+  readingTime,
+} from '../lib/site';
 import { render } from 'astro:content';
 
 const site = await getSite();
-const experiences = await getExperience();
 const featured = await getProjects(true);
-const skills = await getSkills();
+const skillGroups = await getSkillGroups();
+const achievements = await getAchievements();
+const posts = (await getPosts()).slice(0, 3);
 
-const jobs = experiences.filter((entry) => entry.data.company !== 'SZABIST');
-const education = experiences.find((entry) => entry.data.company === 'SZABIST');
-
-const renderedJobs = await Promise.all(
-  jobs.map(async (entry) => {
-    const { Content } = await render(entry);
-    return { entry, Content };
-  }),
+const experience = await getExperience();
+const jobs = await Promise.all(
+  experience.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
 );
 
-let i = 0;
-const next = () => i++;
+const years = new Date().getFullYear() - site.since;
+const stats = [
+  { value: `${years}+`, label: 'Years shipping software' },
+  ...site.stats,
+];
 ---
 
-<BaseLayout description={site.lede}>
-  <p class="section-kicker reveal" style={`--i: ${next()}`}>Portfolio · {site.nick}</p>
-
-  <section class="bento" aria-label="Overview">
-    <article class={`cell cell--hero cell--accent reveal`} style={`--i: ${next()}`}>
-      <span class="cell__label">01 · Intro</span>
+<BaseLayout>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
       <div>
-        <h1 class="hero-title">
-          {site.first_name} {site.last_name}
-          <span class="nick">&lt;{site.nick} /&gt;</span>
+        {
+          site.availability && (
+            <p class="status">
+              <span class="status__dot" aria-hidden="true" />
+              {site.availability}
+            </p>
+          )
+        }
+        <h1 id="hero-title">
+          {site.first_name} {site.last_name},<br />
+          <span class="serif">full-stack</span> engineer.
         </h1>
-        <p class="lede">{site.lede}</p>
-        <div class="hero-actions">
-          <a class="cta-fill" href="/work">See the work</a>
-          <a class="cta-outline" href="/contact">Email me</a>
-          {
-            site.resume && (
-              <a class="cta-outline" href={site.resume}>
-                Resume
-              </a>
-            )
-          }
+        <p class="hero__lede">{site.lede}</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={`mailto:${site.email}`}>Hire me →</a>
+          <a class="btn" href="/work">See my work</a>
+          {site.resume && <a class="btn" href={site.resume}>Résumé</a>}
         </div>
       </div>
-    </article>
 
-    <article class={`cell reveal`} style={`--i: ${next()}`}>
-      <span class="cell__label">02 · Now</span>
-      <div>
-        <h2 class="cell__title">Flutter at Carly</h2>
-        <p class="cell__body">Shipping mobile product while freelancing full-stack on the side.</p>
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal__bar">
+          <i></i><i></i><i></i>
+          <span>~/{site.nick}</span>
+        </div>
+        <div class="terminal__body">
+          <div><span class="p">$</span> whoami</div>
+          <div class="o">{site.name.toLowerCase()} · {site.location}</div>
+          <div><span class="p">$</span> cat stack.txt</div>
+          <div class="o">flutter · laravel · next.js · docker</div>
+          <div><span class="p">$</span> git log --since={site.since} | wc -l</div>
+          <div class="o">{years} years of shipping</div>
+          <div><span class="p">$</span> <span class="caret"></span></div>
+        </div>
       </div>
-      <span class="cell__meta">Oct 2023 – now</span>
-    </article>
+    </section>
 
-    <article class={`cell reveal`} style={`--i: ${next()}`}>
-      <span class="cell__label">03 · Base</span>
-      <div>
-        <h2 class="cell__title">{site.location}</h2>
-        <p class="cell__body">Remote-friendly. Fastest path is email.</p>
+    <dl class="stats" data-reveal>
+      {stats.map((s) => <div><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
+    </dl>
+
+    <Section id="work" index="01" title="Selected work" aside="All projects →" href="/work">
+      <div class="projects">
+        {featured.map((project) => <div data-reveal><ProjectCard project={project} /></div>)}
       </div>
-      <a class="link" href={`mailto:${site.email}`}>Write →</a>
-    </article>
+    </Section>
 
-    <article class={`cell cell--wide reveal`} style={`--i: ${next()}`}>
-      <span class="cell__label">04 · Stack</span>
-      <div class="cell__tags" aria-label="Skills">
-        {skills.map((skill) => <span class="chip">{skill.data.name}</span>)}
+    <Section id="experience" index="02" title="Experience">
+      <div class="timeline">
+        {
+          jobs.map(({ entry, Content }) => (
+            <article class="job" data-reveal>
+              <div class="job__when">
+                <strong>{formatRange(entry.data.start, entry.data.end, entry.data.current)}</strong>
+                {entry.data.kind === 'education' ? 'Education' : entry.data.current ? 'Current' : 'Past'}
+              </div>
+              <div>
+                <h3>{entry.data.title} <span>· {entry.data.company}</span></h3>
+                <div class="job__body"><Content /></div>
+                <div class="tags">{entry.data.stack.map((s) => <span class="tag">{s}</span>)}</div>
+              </div>
+            </article>
+          ))
+        }
       </div>
-    </article>
-  </section>
+    </Section>
 
-  <p class="section-kicker section-kicker--spaced reveal" style={`--i: ${next()}`}>
-    Where I got things done
-  </p>
+    <Section id="highlights" index="03" title="Highlights">
+      <div class="wins">
+        {
+          achievements.map((a) => (
+            <article class="win" data-reveal>
+              {a.data.metric && <span class="win__metric">{a.data.metric}</span>}
+              <h3>{a.data.title}</h3>
+              <p>{a.data.detail}</p>
+              {a.data.url && <a href={a.data.url} rel="noopener">View ↗</a>}
+            </article>
+          ))
+        }
+      </div>
+    </Section>
 
-  <section class="bento" aria-label="Experience">
-    {
-      renderedJobs.map(({ entry, Content }, index) => (
-        <article
-          class:list={['cell', 'reveal', index === 0 && 'cell--feature']}
-          style={`--i: ${next()}`}
-        >
-          <span class="cell__label">
-            {String(index + 1).padStart(2, '0')} · {entry.data.company}
-          </span>
-          <div>
-            <h2 class="cell__title">{entry.data.title}</h2>
-            <div class="cell__body">
-              <Content />
+    <Section id="stack" index="04" title="Toolbox">
+      <div class="skills">
+        {
+          skillGroups.map(({ group, names }) => (
+            <div data-reveal>
+              <h3 class="eyebrow">{group}</h3>
+              <div class="tags" style="margin-top:.9rem">{names.map((n) => <span class="tag">{n}</span>)}</div>
             </div>
-          </div>
-          <span class="cell__meta">
-            {formatRange(entry.data.start, entry.data.end, entry.data.current)}
-          </span>
-        </article>
-      ))
-    }
+          ))
+        }
+      </div>
+    </Section>
 
     {
-      education && (
-        <article class={`cell reveal`} style={`--i: ${next()}`}>
-          <span class="cell__label">Edu · SZABIST</span>
-          <div>
-            <h2 class="cell__title">{education.data.title}</h2>
-            <p class="cell__body">CGPA 3.78 · Computer Science</p>
-          </div>
-          <span class="cell__meta">
-            {formatRange(education.data.start, education.data.end, education.data.current)}
-          </span>
-        </article>
+      posts.length > 0 && (
+        <Section id="writing" index="05" title="Writing" aside="All posts →" href="/blog">
+          <ul class="posts">
+            {
+              posts.map((post) => (
+                <li data-reveal>
+                  <a class="post-row" href={`/blog/${post.id}`}>
+                    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                    <div>
+                      <h3>{post.data.title}</h3>
+                      <p>{post.data.description}</p>
+                    </div>
+                    <span class="post-row__meta">{readingTime(post.body)} min</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </Section>
       )
     }
-  </section>
 
-  <p class="section-kicker section-kicker--spaced reveal" style={`--i: ${next()}`}>
-    Selected work
-  </p>
-
-  <section class="bento" aria-label="Selected projects">
-    {
-      featured.map((project, index) => (
-        <article
-          class:list={['cell', 'reveal', index === 0 && 'cell--wide']}
-          style={`--i: ${next()}`}
-        >
-          <span class="cell__label">{String(index + 1).padStart(2, '0')} · Project</span>
-          <div>
-            <h2 class="cell__title">{project.data.title}</h2>
-            <p class="cell__body">{project.data.tags.join(' · ')}</p>
-          </div>
-          {project.data.links[0] ? (
-            <a class="link" href={project.data.links[0].url}>
-              {project.data.links[0].label} →
-            </a>
-          ) : (
-            <a class="link" href="/work">
-              Details →
-            </a>
-          )}
-        </article>
-      ))
-    }
-
-    <article class={`cell cell--accent reveal`} style={`--i: ${next()}`}>
-      <span class="cell__label">More</span>
-      <div>
-        <h2 class="cell__title">Full project index</h2>
-        <p class="cell__body">Hosting, Flutter apps, CLI tools, and university systems.</p>
+    <section class="cta" data-reveal aria-labelledby="cta-title">
+      <h2 id="cta-title">Have a role or a product <span class="serif">in mind?</span></h2>
+      <p>I'm looking for a full-time engineering role. Email is the fastest way to reach me.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="btn" href="/contact">Other ways to reach me</a>
       </div>
-      <a class="link" href="/work">Open work →</a>
-    </article>
-  </section>
+    </section>
+  </div>
 </BaseLayout>

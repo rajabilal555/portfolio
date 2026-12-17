@@ -1,17 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://rbpx.dev',
-  vite: {
-    plugins: [tailwindcss()],
+  redirects: { '/about': '/work' },
+  integrations: [sitemap()],
+  markdown: {
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark-default' },
+      defaultColor: false,
+    },
   },
-    integrations: [
-      sitemap({
-        filter: (page) =>
-          !page.endsWith('/about/') && !page.endsWith('/blog/'),
-      }),
-    ],
 });
