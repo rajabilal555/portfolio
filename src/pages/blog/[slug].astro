@@ -12,14 +12,15 @@ export async function getStaticPaths() {
 }
 
 const { post, newer, older } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const { title, description, pubDate, updatedDate, tags } = post.data;
 ---
 
-<BaseLayout title={title} description={description} type="article">
+<BaseLayout title={title} description={description} type="article" image={`/og/${post.id}.png`}>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
-  <article class="article">
+  <article class="article" data-pagefind-body>
     <a class="back" href="/blog">← All posts</a>
     <div class="article__meta">
       <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
@@ -27,9 +28,26 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
       <span>{readingTime(post.body)} min read</span>
       {updatedDate && <span>· updated {formatDate(updatedDate)}</span>}
     </div>
-    <h1>{title}</h1>
+    <h1 data-pagefind-meta="title">{title}</h1>
     <p class="article__lede">{description}</p>
     {tags.length > 0 && <div class="tags" style="margin-top:1.25rem">{tags.map((t) => <a class="tag" href={`/blog/tags/${slugify(t)}`}>#{t}</a>)}</div>}
+
+    {
+      toc.length > 1 && (
+        <nav class="toc" aria-label="On this page" data-pagefind-ignore>
+          <details open>
+            <summary class="eyebrow">On this page</summary>
+            <ol>
+              {toc.map((h) => (
+                <li class:list={{ 'toc__sub': h.depth === 3 }}>
+                  <a href={`#${h.slug}`}>{h.text.replace(/#$/, '')}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        </nav>
+      )
+    }
 
     <div class="prose"><Content /></div>
 
@@ -40,6 +58,23 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
   </article>
 
   <script>
+    document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? '');
+          btn.textContent = 'Copied';
+        } catch {
+          btn.textContent = 'Press ⌘C';
+        }
+        setTimeout(() => (btn.textContent = 'Copy'), 1500);
+      });
+      pre.append(btn);
+    });
+
     const bar = document.getElementById('progress')!;
     const update = () => {
       const max = document.documentElement.scrollHeight - innerHeight;

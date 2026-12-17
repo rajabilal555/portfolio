@@ -24,13 +24,21 @@ const items = [
   </form>
 </dialog>
 
+<!-- Inline so Vite leaves the build-time-generated Pagefind path alone. -->
+<script is:inline>
+  window.loadPagefind = () => import('/pagefind/pagefind.js');
+</script>
+
 <script>
   const dialog = document.getElementById('palette') as HTMLDialogElement;
   const input = document.getElementById('palette-input') as HTMLInputElement;
   const list = document.getElementById('palette-list') as HTMLUListElement;
   type Item = { group: string; label: string; href?: string; action?: string };
   const items: Item[] = JSON.parse(dialog.dataset.items ?? '[]');
-  let visible: Item[] = [];
+  type Hit = Item & { excerpt?: string };
+  let visible: Hit[] = [];
+  let pagefind: any = null;
+  let seq = 0;
   let active = 0;
 
   const toggleTheme = () => {
@@ -49,17 +57,51 @@ const items = [
     }
   }
 
+  async function loadPagefind() {
+    if (pagefind !== null) return pagefind;
+    try {
+      pagefind = await (window as any).loadPagefind();
+      await pagefind.init();
+    } catch {
+      pagefind = false; // not built yet (dev server)
+    }
+    return pagefind;
+  }
+
+  async function search(q: string) {
+    const mine = ++seq;
+    const pf = q.length > 1 && (await loadPagefind());
+    if (!pf || mine !== seq) return;
+    const { results } = await pf.search(q);
+    const data = await Promise.all(results.slice(0, 5).map((r: any) => r.data()));
+    if (mine !== seq) return;
+    const known = new Set(items.map((i) => i.href));
+    const hits: Hit[] = data
+      .map((d: any) => ({ group: 'In posts', label: d.meta.title ?? d.url, href: d.url, excerpt: d.excerpt }))
+      .filter((h: Hit) => !known.has(h.href));
+    visible = [...visible, ...hits];
+    draw();
+  }
+
   function render() {
     const q = input.value.trim().toLowerCase();
     visible = items.filter((i) => i.label.toLowerCase().includes(q));
+    draw();
+    void search(q);
+  }
+
+  function draw() {
     active = Math.min(active, Math.max(visible.length - 1, 0));
     list.replaceChildren(
       ...visible.map((item, idx) => {
         const li = document.createElement('li');
         li.role = 'option';
         li.setAttribute('aria-selected', String(idx === active));
-        li.innerHTML = `<span></span><kbd></kbd>`;
-        li.firstElementChild!.textContent = item.label;
+        li.innerHTML = `<span><b></b><small></small></span><kbd></kbd>`;
+        li.querySelector('b')!.textContent = item.label;
+        const small = li.querySelector('small')!;
+        if (item.excerpt) small.innerHTML = item.excerpt;
+        else small.remove();
         li.lastElementChild!.textContent = item.group;
         li.addEventListener('click', () => run(item));
         return li;
