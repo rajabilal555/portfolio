@@ -1,28 +1,42 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { projectIcon } from '../lib/icons';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  spotlight?: boolean;
 }
-const { project } = Astro.props;
+const { project, spotlight = false } = Astro.props;
 const { title, tagline, tags, links } = project.data;
 const [primary, ...rest] = links;
 ---
 
-<article class="project" data-tags={tags.join('|')}>
-  <div class="project__top">
-    <span>{tags[0]}</span>
-    {links.length === 0 && <span>private / client</span>}
+<article class:list={['project', { 'project--spotlight': spotlight }]} data-tags={tags.join('|')}>
+  <span class="project__icon"><Icon name={projectIcon(tags)} size={spotlight ? 20 : 18} /></span>
+  <div class="project__body">
+    <h3>{title}</h3>
+    <p>{tagline}</p>
+    <p class="project__tech">{tags.join(' · ')}</p>
   </div>
-  <h3>{title}</h3>
-  <p>{tagline}</p>
-  <div class="tags">{tags.map((tag) => <span class="tag">{tag}</span>)}</div>
-  {
-    primary && (
-      <div class="project__links">
-        <a class="stretch" href={primary.url} rel="noopener">{primary.label}</a>
-        {rest.map((l) => <a href={l.url} rel="noopener" style="position:relative">{l.label}</a>)}
-      </div>
-    )
-  }
+  <div class="project__links">
+    {
+      primary ? (
+        <>
+          <a class="stretch" href={primary.url} rel="noopener">
+            {primary.label}
+            <Icon name="arrow-up-right" />
+          </a>
+          {rest.map((l) => (
+            <a href={l.url} rel="noopener">
+              {l.label}
+              <Icon name="arrow-up-right" />
+            </a>
+          ))}
+        </>
+      ) : (
+        <span class="project__private">Client work</span>
+      )
+    }
+  </div>
 </article>

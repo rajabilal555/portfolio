@@ -18,3 +18,14 @@ Replaces the earlier saffron-on-charcoal bento grid.
 - Serif italic is limited to one word per headline.
 - No client framework; JS is limited to theme, palette, reveal, filters and reading progress.
 - Respect `prefers-reduced-motion`.
+
+## Direction (unslop pass)
+
+Audited and restyled with the [unslop](https://github.com/heydamir/unslop) method by Damir Sokolovsky (CC BY 4.0).
+
+- **Product:** personal site of a full-stack engineer, for hiring managers.
+- **Character:** precise, practical, a little warm.
+- **World:** the build-and-deploy workflow at night: terminal, registry, pipeline. Ink neutral ramp, one cyan accent.
+- **Moments:** the spotlight project and the experience timeline carry the detail. Everything else is quiet.
+- **Signature:** `~/` prefix on the logo and section titles.
+- **Rules kept:** no italics, fake window chrome, glow, gradients, section numbers, pill chips or looping motion; one icon set (lucide, 16px, 1.5 stroke); Geist for text, Geist Mono for meta.
