@@ -32,7 +32,7 @@ Write Markdown here.
 
 Frontmatter is checked by this schema:
 
-```ts
+```ts title="src/content.config.ts" {2,8}
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
@@ -45,7 +45,19 @@ const blog = defineCollection({
 });
 ```
 
-Set `draft: true` to keep a post out of the build while you write it. Code blocks are highlighted at build time, so they cost no JavaScript in the browser.
+> [!TIP]
+> Set `draft: true` to keep a post out of the build while you write it.
+
+## Writing features
+
+Posts support GitHub-style callouts like the tip above, and code blocks take a title, highlighted lines and diffs:
+
+```ts title="example.ts"
+const greeting = 'hello'; // [!code --]
+const greeting = 'hello, world'; // [!code ++]
+```
+
+Code is highlighted at build time, so it costs no JavaScript in the browser. Search is built at deploy time with Pagefind and lives in the command palette (press `/`).
 
 ## Why a build-time site
 

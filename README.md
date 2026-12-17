@@ -15,6 +15,17 @@ Personal site for [Bilal Pervez](https://rbpx.dev). Static Astro, Markdown conte
 | Resume PDF | drop at `public/resume.pdf` and set `resume: /resume.pdf` in the profile |
 | Hiring status pill | `availability` in the profile (remove the line to hide it) |
 
+## Writing posts
+
+Add `src/content/blog/<slug>.md`. Beyond standard markdown:
+
+- `> [!NOTE]`, `[!TIP]`, `[!WARNING]`, `[!IMPORTANT]`, `[!CAUTION]` callouts
+- Code titles and highlights: ` ```ts title="file.ts" {2,5} `
+- Diffs: end a line with `// [!code ++]` or `// [!code --]`
+- Heading anchors, a table of contents and a copy button are automatic
+- Each post gets a generated social card at `/og/<slug>.png`
+- Search (`/` or ⌘K) is built by Pagefind during `pnpm build`; it does not work on `pnpm dev`
+
 ## Commands
 
 | Command | Action |
