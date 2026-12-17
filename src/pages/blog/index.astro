@@ -9,7 +9,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 
 <BaseLayout title="Blog" description={`Writing by ${site.name} on software, mobile and infrastructure.`}>
   <div class="wrap">
-    <header class="page-head">
+    <header class="page-head" data-hero-group>
       <p class="crumb">~/blog · <a href="/rss.xml">RSS</a></p>
       <h1 class="page-title">Notes from the <span class="hl">terminal</span></h1>
       <p>Things I learn while building — written down so I remember them and you don't have to rediscover them.</p>
@@ -29,7 +29,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
       ) : (
         <ul class="posts" style="margin-top:2rem">
           {posts.map((post) => (
-            <li>
+            <li data-reveal>
               <a class="post-row" href={`/blog/${post.id}`}>
                 <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
                 <div>

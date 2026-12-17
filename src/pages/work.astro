@@ -10,7 +10,7 @@ const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
 
 <BaseLayout title="Work" description={`Projects built by ${site.name}: mobile apps, web platforms, CLI tools and infrastructure.`}>
   <div class="wrap">
-    <header class="page-head">
+    <header class="page-head" data-hero-group>
       <p class="crumb">~/work · {projects.length} projects</p>
       <h1 class="page-title">Things I've <span class="hl">built</span></h1>
       <p>Mobile apps, web platforms, developer tools and the infrastructure under them. Client work is marked private.</p>
