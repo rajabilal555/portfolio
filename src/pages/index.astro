@@ -43,7 +43,7 @@ const facts = [
 <BaseLayout>
   <div class="wrap">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__copy">
+      <div class="hero__copy" data-hero-group>
         {
           site.availability && (
             <p class="status">
@@ -69,7 +69,7 @@ const facts = [
         </div>
       </div>
 
-      <dl class="facts">
+      <dl class="facts" data-hero-group>
         {
           facts.map((f) => (
             <div>
@@ -92,7 +92,7 @@ const facts = [
       <div class="timeline">
         {
           jobs.map(({ entry, Content }) => (
-            <article class="job" data-current={entry.data.current || undefined}>
+            <article class="job" data-reveal data-current={entry.data.current || undefined}>
               <div class="job__when">
                 <strong>{formatRange(entry.data.start, entry.data.end, entry.data.current)}</strong>
                 {entry.data.kind === 'education' ? 'Education' : entry.data.current ? 'Current' : 'Past'}
@@ -115,7 +115,7 @@ const facts = [
       <ul class="wins">
         {
           achievements.map((a, i) => (
-            <li class="win">
+            <li class="win" data-reveal>
               <span class="win__icon"><Icon name={achievementIcons[i % achievementIcons.length]} size={18} /></span>
               <div>
                 <h3>{a.data.title}</h3>
@@ -133,7 +133,7 @@ const facts = [
       <dl class="skills">
         {
           skillGroups.map(({ group, names }) => (
-            <div>
+            <div data-reveal>
               <dt>{group}</dt>
               <dd>{names.join(' · ')}</dd>
             </div>
@@ -148,7 +148,7 @@ const facts = [
           <ul class="posts">
             {
               posts.map((post) => (
-                <li>
+                <li data-reveal>
                   <a class="post-row" href={`/blog/${post.id}`}>
                     <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
                     <div>
@@ -165,7 +165,7 @@ const facts = [
       )
     }
 
-    <section class="cta" aria-labelledby="cta-title">
+    <section class="cta" data-reveal aria-labelledby="cta-title">
       <h2 id="cta-title">Have a role or a product <span class="hl">in mind?</span></h2>
       <p>I'm looking for a full-time engineering role. Email is the fastest way to reach me.</p>
       <div class="hero__actions">

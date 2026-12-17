@@ -22,14 +22,14 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
 
   <article class="article" data-pagefind-body>
     <a class="back" href="/blog">← All posts</a>
-    <div class="article__meta">
+    <div class="article__meta" data-hero>
       <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
       <span>·</span>
       <span>{readingTime(post.body)} min read</span>
       {updatedDate && <span>· updated {formatDate(updatedDate)}</span>}
     </div>
-    <h1 data-pagefind-meta="title">{title}</h1>
-    <p class="article__lede">{description}</p>
+    <h1 data-hero data-pagefind-meta="title">{title}</h1>
+    <p class="article__lede" data-hero>{description}</p>
     {tags.length > 0 && <div class="tags" style="margin-top:1.25rem">{tags.map((t) => <a class="tag" href={`/blog/tags/${slugify(t)}`}>#{t}</a>)}</div>}
 
     {

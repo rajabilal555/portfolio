@@ -12,7 +12,7 @@ const { title, tagline, tags, links } = project.data;
 const [primary, ...rest] = links;
 ---
 
-<article class:list={['project', { 'project--spotlight': spotlight }]} data-tags={tags.join('|')}>
+<article class:list={['project', { 'project--spotlight': spotlight }]} data-tags={tags.join('|')} data-reveal>
   <span class="project__icon"><Icon name={projectIcon(tags)} size={spotlight ? 20 : 18} /></span>
   <div class="project__body">
     <h3>{title}</h3>

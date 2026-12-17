@@ -116,6 +116,8 @@ const nav = [
     <CommandPalette />
 
     <script>
+      import '../scripts/motion';
+
       document.querySelectorAll('[data-theme-toggle]').forEach((btn) =>
         btn.addEventListener('click', () => {
           const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';

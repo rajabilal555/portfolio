@@ -913,7 +913,15 @@ button.tag[aria-pressed='true'] {
 }
 
 /* ── Motion ──────────────────────────────────────────── */
+/* Hidden until scripts/motion.ts reveals them; the script always ends by adding .is-in. */
+.js :is([data-hero], [data-hero-group] > *, [data-reveal]):not(.is-in) {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .js :is([data-hero], [data-hero-group] > *, [data-reveal]):not(.is-in) {
+    opacity: 1;
+  }
   *,
   *::before,
   *::after {
