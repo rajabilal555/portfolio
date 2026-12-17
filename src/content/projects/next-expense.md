@@ -1,5 +1,6 @@
 ---
 title: Next Expense
+tagline: "Offline-first expense tracker with OCR scan-to-add"
 tags:
   - Flutter
   - OCR

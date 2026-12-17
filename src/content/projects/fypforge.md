@@ -1,5 +1,6 @@
 ---
 title: FYPForge
+tagline: "Four-panel portal for university final-year projects"
 tags:
   - Laravel
   - PHP

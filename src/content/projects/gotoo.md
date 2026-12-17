@@ -1,5 +1,6 @@
 ---
 title: gotoo
+tagline: "Open your project set in your IDE in one command"
 tags:
   - Rust
   - CLI

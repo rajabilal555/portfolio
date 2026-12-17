@@ -1,0 +1,10 @@
+---
+const fmt = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Karachi',
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+});
+---
+
+<span class="clock">Karachi <span data-pkt-time>{fmt.format(new Date())}</span> PKT</span>

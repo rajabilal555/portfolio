@@ -1,6 +1,7 @@
 ---
 title: BS Computer Science
 company: SZABIST
+kind: education
 start: "2020"
 end: "2024"
 order: 4

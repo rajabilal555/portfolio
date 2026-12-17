@@ -1,32 +1,51 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPosts, getSite } from '../../lib/site';
+import { formatDate, getPosts, readingTime, slugify } from '../../lib/site';
 import { render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const site = await getSite();
-  if (!site.enable_blog) {
-    return [];
-  }
-
   const posts = await getPosts();
-  return posts.map((post) => ({
+  return posts.map((post, i) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
   }));
 }
 
-const { post } = Astro.props;
-if (!post) {
-  return Astro.redirect('/blog');
-}
+const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, tags } = post.data;
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description}>
-  <p class="meta">{post.data.pubDate.toISOString().slice(0, 10)}</p>
-  <h1 class="page-title">{post.data.title}</h1>
-  <article class="prose">
-    <Content />
+<BaseLayout title={title} description={description} type="article">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <article class="article">
+    <a class="back" href="/blog">← All posts</a>
+    <div class="article__meta">
+      <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+      <span>·</span>
+      <span>{readingTime(post.body)} min read</span>
+      {updatedDate && <span>· updated {formatDate(updatedDate)}</span>}
+    </div>
+    <h1>{title}</h1>
+    <p class="article__lede">{description}</p>
+    {tags.length > 0 && <div class="tags" style="margin-top:1.25rem">{tags.map((t) => <a class="tag" href={`/blog/tags/${slugify(t)}`}>#{t}</a>)}</div>}
+
+    <div class="prose"><Content /></div>
+
+    <nav class="pager" aria-label="More posts">
+      {newer && <a href={`/blog/${newer.id}`}><small>← Newer</small>{newer.data.title}</a>}
+      {older && <a href={`/blog/${older.id}`}><small>Older →</small>{older.data.title}</a>}
+    </nav>
   </article>
+
+  <script>
+    const bar = document.getElementById('progress')!;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+  </script>
 </BaseLayout>

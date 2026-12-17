@@ -1,87 +1,48 @@
-/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5
- * Hallmark · genre: modern-minimal · macrostructure: Bento Grid
- * theme: custom (vibe: "karachi dusk · saffron on warm charcoal")
- * paper oklch(12% 0.012 55) · accent oklch(78% 0.15 75)
- * display: Space Grotesk · body: IBM Plex Sans · outlier: JetBrains Mono
- * enrichment: E-atmosphere CSS aurora · nav: N5 · footer: Ft2
- * motion: stagger-reveal · tile-lift · pointer-spotlight
- * contrast: pass (40–41) · nav: N5 · footer: Ft2 · slop: pass (42–45)
- * honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49)
- * mobile: pass (34, 49, 50–57)
- * axes: dark / grotesk-sans / warm (saffron ~75°)
- */
-
-:root {
-  --color-paper: oklch(12% 0.012 55);
-  --color-paper-2: oklch(16.5% 0.016 55);
-  --color-paper-3: oklch(21% 0.02 55);
-  --color-ink: oklch(95% 0.012 80);
-  --color-ink-2: oklch(78% 0.022 70);
-  --color-rule: oklch(32% 0.022 55);
-  --color-rule-2: oklch(44% 0.03 60);
-  --color-muted: oklch(60% 0.024 65);
-  --color-neutral: oklch(50% 0.02 60);
-  --color-accent: oklch(78% 0.15 75);
-  --color-accent-ink: oklch(18% 0.04 55);
-  --color-focus: oklch(80% 0.16 75);
-  --color-glow: oklch(72% 0.12 75 / 0.2);
-
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-
-  --display-weight: 600;
-  --display-style: normal;
-  --tracking-display: -0.035em;
-  --tracking-label: 0.08em;
-
-  --text-xs: 0.8rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-md: 1.25rem;
-  --text-lg: 1.5625rem;
-  --text-xl: 1.9531rem;
-  --text-2xl: 2.4414rem;
-  --text-3xl: 3.0518rem;
-  --text-4xl: 3.8147rem;
-  --text-display: clamp(2.5rem, 5vw + 0.5rem, 4rem);
-  --text-display-s: clamp(1.75rem, 3vw + 0.5rem, 2.5rem);
-
-  --space-3xs: 0.125rem;
-  --space-2xs: 0.25rem;
-  --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2.5rem;
-  --space-2xl: 4rem;
-  --space-3xl: 6rem;
-  --space-4xl: 9rem;
-
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-
-  --dur-micro: 120ms;
-  --dur-short: 220ms;
-  --dur-long: 420ms;
-
-  --rule-hair: 1px;
-  --rule-fine: 2px;
-  --radius-card: 1.125rem;
-  --radius-pill: 999px;
-  --radius-input: 0.5rem;
-
-  --measure: 58ch;
-  --page-max: 72rem;
-  --page-gutter: var(--space-md);
-  --nav-offset: 5.5rem;
-  --z-sticky: 200;
-  --z-sticky-nav: 300;
+/* Design tokens — dark is the default, light overrides below. */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: oklch(14% 0.012 270);
+  --bg-2: oklch(18% 0.014 270);
+  --bg-3: oklch(23% 0.016 270);
+  --ink: oklch(96% 0.006 270);
+  --ink-2: oklch(76% 0.012 270);
+  --muted: oklch(60% 0.014 270);
+  --line: oklch(28% 0.016 270);
+  --line-2: oklch(38% 0.02 270);
+  --accent: oklch(88% 0.21 130);
+  --accent-text: oklch(88% 0.21 130);
+  --accent-ink: oklch(18% 0.04 130);
+  --accent-soft: oklch(88% 0.21 130 / 0.1);
+  --glow: oklch(88% 0.21 130 / 0.14);
 }
 
-@media (min-width: 40rem) {
-  :root {
-    --page-gutter: var(--space-xl);
-  }
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: oklch(98.5% 0.004 100);
+  --bg-2: oklch(96% 0.006 100);
+  --bg-3: oklch(92% 0.008 100);
+  --ink: oklch(20% 0.02 270);
+  --ink-2: oklch(40% 0.02 270);
+  --muted: oklch(52% 0.02 270);
+  --line: oklch(88% 0.008 100);
+  --line-2: oklch(78% 0.012 100);
+  --accent: oklch(88% 0.21 130);
+  --accent-text: oklch(46% 0.16 140);
+  --accent-ink: oklch(18% 0.04 130);
+  --accent-soft: oklch(70% 0.18 135 / 0.14);
+  --glow: oklch(88% 0.21 130 / 0.3);
+}
+
+:root {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --radius: 0.75rem;
+  --radius-lg: 1.25rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --page: 68rem;
+  --measure: 66ch;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
 }

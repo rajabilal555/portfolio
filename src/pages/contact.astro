@@ -3,54 +3,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getSite } from '../lib/site';
 
 const site = await getSite();
-let i = 0;
-const next = () => i++;
+const channels = [
+  { label: 'Email', hint: site.email, href: `mailto:${site.email}` },
+  ...site.links.map((l) => ({ label: l.name, hint: l.url.replace('https://', ''), href: l.url })),
+  ...(site.resume ? [{ label: 'Résumé', hint: 'PDF', href: site.resume }] : []),
+];
 ---
 
-<BaseLayout title="Contact" description={`Email ${site.name}.`}>
-  <p class="section-kicker reveal" style={`--i: ${next()}`}>Get in touch</p>
+<BaseLayout title="Contact" description={`Get in touch with ${site.name}.`}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Contact</p>
+      <h1 class="page-title">Let's <span class="serif accent">talk</span>.</h1>
+      <p>I'm looking for a full-time role. Email is the fastest path; I'm based in {site.location} and open to remote work or relocation.</p>
+    </header>
 
-  <section class="bento" aria-label="Contact">
-    <article class={`cell cell--hero cell--accent reveal`} style={`--i: ${next()}`}>
-      <span class="cell__label">01 · Contact</span>
-      <div>
-        <h1 class="hero-title">Let’s build something that ships.</h1>
-        <p class="lede">
-          For work, collaboration, or a question about something I shipped — email is the fastest
-          path.
-        </p>
-        <div class="hero-actions contact-actions">
-          <a class="cta-fill" href={`mailto:${site.email}`}>Email me</a>
-          {
-            site.resume && (
-              <a class="cta-outline" href={site.resume}>
-                Resume
-              </a>
-            )
-          }
-        </div>
-      </div>
-    </article>
-
-    <article class={`cell reveal`} style={`--i: ${next()}`}>
-      <span class="cell__label">02 · Socials</span>
-      <div class="social-row social-row--stack">
-        {
-          site.links.map((link) => (
-            <a class="link" href={link.url}>
-              {link.name} →
-            </a>
-          ))
-        }
-      </div>
-    </article>
-
-    <article class={`cell reveal`} style={`--i: ${next()}`}>
-      <span class="cell__label">03 · Location</span>
-      <div>
-        <h2 class="cell__title">{site.location}</h2>
-        <p class="cell__body">Remote-friendly across timezones.</p>
-      </div>
-    </article>
-  </section>
+    <nav class="contact-links" aria-label="Ways to reach me">
+      {channels.map((c) => <a href={c.href} rel="noopener"><strong>{c.label}</strong><span>{c.hint} ↗</span></a>)}
+    </nav>
+  </div>
 </BaseLayout>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "01-softologics-scale",
+    "title": "15+ backend projects delivered",
+    "detail": "Delivered with a three-developer team at Softologics over two years.",
+    "year": "2020–22"
+  },
+  {
+    "id": "02-engineering-practice",
+    "title": "Introduced Git workflows, CI and automated deploys",
+    "detail": "Set up Git workflows, automated deploys and CI checks, plus an API documentation framework, at Softologics.",
+    "year": "2021"
+  },
+  {
+    "id": "03-php-base",
+    "title": "Published php-base to Docker Hub and GHCR",
+    "detail": "A FrankenPHP base image for single-container Laravel apps, built for amd64 and arm64.",
+    "url": "https://hub.docker.com/r/rajabilal555/php-base"
+  },
+  {
+    "id": "04-cgpa",
+    "title": "BS Computer Science, CGPA 3.78",
+    "detail": "SZABIST, Karachi.",
+    "year": "2020–24"
+  }
+]
