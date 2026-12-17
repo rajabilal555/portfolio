@@ -1,5 +1,6 @@
 ---
 title: sshman
+tagline: "Desktop manager for SSH connections"
 tags:
   - TypeScript
   - Desktop

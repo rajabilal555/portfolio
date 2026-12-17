@@ -3,6 +3,11 @@ title: Freelance
 company: Independent
 start: "2019"
 current: true
+stack:
+  - Flutter
+  - Laravel
+  - MySQL
+  - Docker
 order: 3
 ---
 

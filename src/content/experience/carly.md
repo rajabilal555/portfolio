@@ -3,6 +3,9 @@ title: Flutter Developer
 company: Carly
 start: "2023-10"
 current: true
+stack:
+  - Flutter
+  - WebSockets
 order: 1
 ---
 

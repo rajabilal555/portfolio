@@ -3,6 +3,10 @@ title: Backend Engineer + DevOps
 company: Softologics
 start: "2020-10"
 end: "2022-09"
+stack:
+  - Laravel
+  - Docker
+  - CI/CD
 order: 2
 ---
 

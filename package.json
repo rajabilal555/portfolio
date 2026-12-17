@@ -2,6 +2,7 @@
   "name": "portfolio",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -12,9 +13,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.3",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.2.0",
-    "tailwindcss": "^4.3.3"
+    "astro": "^7.2.0"
   }
 }

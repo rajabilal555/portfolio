@@ -1,5 +1,6 @@
 ---
 title: Dota Helper
+tagline: "Draft assistant, hero info and event reminders"
 tags:
   - Flutter
 featured: false

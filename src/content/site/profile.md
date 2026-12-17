@@ -5,9 +5,16 @@ last_name: Pervez
 nick: rbpx
 email: rajabilal555@gmail.com
 location: Karachi, Pakistan
-enable_blog: false
 resume: /resume.pdf
-lede: Full-stack developer — Flutter, Laravel, React / Next.js, and the Linux / Docker side that keeps it running. Currently a Flutter developer at Carly.
+since: 2019
+availability: Open to full-time roles · remote or relocation
+role: Full-stack engineer
+lede: I build mobile and web products end to end — Flutter, Laravel, Next.js — and the Docker and Linux plumbing that keeps them running.
+stats:
+  - value: "15+"
+    label: Backend projects delivered
+  - value: "3.78"
+    label: CGPA, BS Computer Science
 links:
   - name: GitHub
     url: https://github.com/rajabilal555
@@ -21,4 +28,4 @@ I build product software end to end: web apps in React / Next.js and Laravel, mo
 
 At Carly I focus on Flutter. Before that I spent two years at Softologics as a backend + DevOps engineer, and I have freelanced since 2019 — Flutter apps with custom Laravel admin panels, plus web work for clients across industries.
 
-SZABIST, BS Computer Science (2020–2024), CGPA 3.78. Based in Karachi. Open to full-stack and DevOps work — email is the fastest path.
+I like owning a feature from the schema to the app store build, and I write down what I learn — see the [blog](/blog).

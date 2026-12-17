@@ -1,5 +1,6 @@
 ---
 title: LAR
+tagline: "Cross-platform look-away break reminder"
 tags:
   - Electron
   - Next.js

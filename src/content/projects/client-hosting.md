@@ -1,5 +1,6 @@
 ---
 title: Client hosting
+tagline: "Docker-based hosting for freelance client apps"
 tags:
   - DevOps
   - Docker

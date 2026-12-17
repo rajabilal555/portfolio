@@ -26,6 +26,20 @@ export async function getSkills() {
   return entries.sort((a, b) => a.id.localeCompare(b.id));
 }
 
+export async function getSkillGroups() {
+  const skills = await getSkills();
+  const groups = new Map<string, string[]>();
+  for (const skill of skills) {
+    groups.set(skill.data.group, [...(groups.get(skill.data.group) ?? []), skill.data.name]);
+  }
+  return [...groups].map(([group, names]) => ({ group, names }));
+}
+
+export async function getAchievements() {
+  const entries = await getCollection('achievements');
+  return entries.sort((a, b) => a.id.localeCompare(b.id));
+}
+
 export async function getPosts() {
   const posts = await getCollection('blog');
   return posts
@@ -68,4 +82,22 @@ export function formatRange(start?: string, end?: string, current?: boolean) {
     return `${startLabel} – ${endLabel}`;
   }
   return endLabel || startLabel;
+}
+
+export function readingTime(markdown = '') {
+  const words = markdown.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+}
+
+export function formatDate(date: Date) {
+  return date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+export function slugify(tag: string) {
+  return tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }

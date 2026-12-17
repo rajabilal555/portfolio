@@ -1,5 +1,6 @@
 ---
 title: ESG Chatbot
+tagline: "Streaming ChatGPT assistant grounded by RAG"
 tags:
   - Laravel
   - RAG
