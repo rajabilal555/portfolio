@@ -732,6 +732,15 @@ button.tag[aria-pressed='true'] {
   font: 400 0.82rem var(--font-mono);
   color: var(--muted);
 }
+.article__meta a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-2);
+  transition: color 0.15s var(--ease);
+}
+.article__meta a:hover {
+  color: var(--accent-text);
+}
 .article h1 {
   font-size: clamp(2rem, 5.5vw, 3.25rem);
   line-height: 1.08;

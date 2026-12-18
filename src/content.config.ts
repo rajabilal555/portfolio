@@ -76,6 +76,8 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    // Set when the post first appeared elsewhere, so the page can say so.
+    original: z.object({ source: z.string(), url: z.string().url() }).optional(),
   }),
 });
 
