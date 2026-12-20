@@ -29,3 +29,7 @@ Audited and restyled with the [unslop](https://github.com/heydamir/unslop) metho
 - **Moments:** the spotlight project and the experience timeline carry the detail. Everything else is quiet.
 - **Signature:** `~/` prefix on the logo and section titles.
 - **Rules kept:** no italics, fake window chrome, glow, gradients, section numbers, pill chips or looping motion; one icon set (lucide, 16px, 1.5 stroke); Geist for text, Geist Mono for meta.
+
+## Brand mark
+
+A flat `~/` drawn as strokes (cyan on the ink tile), so it needs no font and reads at 16px. Source: `public/brand/mark.svg`; the favicon, `apple-touch-icon.png` (full-bleed, since iOS rounds it) and `favicon.ico` are renders of it. `public/brand/logo-dark.png` and `logo-light.png` are the mark plus the `rbpx` wordmark in Geist Mono, on transparent backgrounds.
