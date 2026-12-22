@@ -7,6 +7,7 @@ tags:
   - Laravel
 featured: true
 spotlight: true
+command: docker pull rajabilal555/php-base
 order: 10
 links:
   - label: Source

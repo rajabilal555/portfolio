@@ -88,6 +88,7 @@ const nav = [
           <button class="kbd-btn" type="button" data-open-palette aria-label="Open command palette">
             <Icon name="search" /><span>Search</span><kbd>⌘K</kbd>
           </button>
+          <a class="btn btn--sm" href={`mailto:${site.email}`}>Email me</a>
           <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
@@ -115,17 +116,25 @@ const nav = [
     </footer>
 
     <CommandPalette />
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
 
     <script>
       import '../scripts/motion';
+      import { toggleTheme } from '../scripts/theme';
+      import { toast } from '../scripts/toast';
 
-      document.querySelectorAll('[data-theme-toggle]').forEach((btn) =>
-        btn.addEventListener('click', () => {
-          const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-          document.documentElement.dataset.theme = next;
-          localStorage.setItem('theme', next);
-        }),
-      );
+      document.addEventListener('click', async (e) => {
+        const button = (e.target as HTMLElement).closest<HTMLElement>('[data-copy]');
+        if (!button) return;
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy ?? '');
+          toast('Copied to clipboard');
+        } catch {
+          toast(`Couldn't copy: ${button.dataset.copy}`);
+        }
+      });
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => btn.addEventListener('click', toggleTheme));
 
       const fmt = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Asia/Karachi',

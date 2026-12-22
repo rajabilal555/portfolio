@@ -3,7 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // One easing, short durations, a small rise. Motion explains order; it never loops.
 const EASE = 'power3.out';
-const RISE = 16;
+const RISE = 12;
 
 const HERO = '[data-hero], [data-hero-group] > *';
 const REVEAL = '[data-reveal]';
@@ -27,7 +27,7 @@ function init() {
       gsap.fromTo(
         hero,
         { opacity: 0, y: RISE },
-        { opacity: 1, y: 0, duration: 0.6, ease: EASE, stagger: 0.06, onComplete: () => markDone(hero) },
+        { opacity: 1, y: 0, duration: 0.4, ease: EASE, stagger: 0.05, onComplete: () => markDone(hero) },
       );
     }
 
@@ -38,7 +38,7 @@ function init() {
         gsap.fromTo(
           batch,
           { opacity: 0, y: RISE },
-          { opacity: 1, y: 0, duration: 0.6, ease: EASE, stagger: 0.06, overwrite: true, onComplete: () => markDone(batch) },
+          { opacity: 1, y: 0, duration: 0.4, ease: EASE, stagger: 0.05, overwrite: true, onComplete: () => markDone(batch) },
         ),
     });
   } catch {
