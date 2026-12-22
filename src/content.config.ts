@@ -45,6 +45,8 @@ const projects = defineCollection({
     tags: z.array(z.string()),
     featured: z.boolean().default(false),
     spotlight: z.boolean().default(false),
+    // One real line shown as the spotlight's visual, e.g. a pull command.
+    command: z.string().optional(),
     order: z.number(),
     links: z.array(link).default([]),
   }),

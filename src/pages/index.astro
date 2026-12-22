@@ -16,6 +16,7 @@ import {
   readingTime,
 } from '../lib/site';
 import { render } from 'astro:content';
+import { Code } from 'astro:components';
 
 const site = await getSite();
 const featured = await getProjects(true);
@@ -31,18 +32,22 @@ const jobs = await Promise.all(
 const years = new Date().getFullYear() - site.since;
 const spotlight = featured.find((p) => p.data.spotlight) ?? featured[0];
 const more = featured.filter((p) => p !== spotlight);
-const facts = [
-  { icon: 'map-pin', label: 'Based in', value: site.location },
-  { icon: 'briefcase', label: 'Now', value: 'Flutter engineer at Carly' },
-  { icon: 'layers', label: 'Experience', value: `${years} years shipping software` },
-  { icon: 'boxes', label: 'Delivered', value: site.stats[0]?.label ? `${site.stats[0].value} ${site.stats[0].label.toLowerCase()}` : '' },
-  { icon: 'graduation-cap', label: 'Education', value: 'BS Computer Science, CGPA 3.78' },
-].filter((f) => f.value);
+const fpPost = posts.find((p) => p.id === 'functional-dart-error-handling-fpdart');
+const proof = [
+  { value: `${years}`, unit: 'years', note: `Shipping software since ${site.since}, mostly as a freelancer` },
+  { value: site.stats[0]?.value ?? '', unit: 'backend projects', note: 'Delivered with a three-developer team at Softologics, 2020–22' },
+  { value: '3.78', unit: 'CGPA', note: 'BS Computer Science, SZABIST Karachi' },
+];
+// The sample is the post's own Dart blocks, so editing the post updates the hero.
+const dartSample = [...(fpPost?.body ?? '').matchAll(/```dart\n([\s\S]*?)```/g)]
+  .map((match) => match[1].replace(/^import .*\n+/gm, '').trim())
+  .filter(Boolean)
+  .join('\n\n');
 ---
 
 <BaseLayout>
-  <div class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bleed">
+    <div class="wrap hero">
       <div class="hero__copy" data-hero-group>
         {
           site.availability && (
@@ -53,35 +58,55 @@ const facts = [
           )
         }
         <h1 id="hero-title">
-          {site.first_name} {site.last_name},<br />
-          <span class="hl">full-stack</span> engineer
+          <span class="hl">Full-stack</span> engineer who ships mobile and web products end to end
         </h1>
-        <p class="hero__lede">{site.lede}</p>
+        <p class="hero__lede">
+          I'm {site.name}: Flutter, Laravel and Next.js, plus the Docker and Linux plumbing that keeps them running.
+        </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href={`mailto:${site.email}`}>
             <Icon name="mail" />
-            Hire me
+            Email me about a role
           </a>
           <a class="btn" href="/work">
             See my work
             <Icon name="arrow-right" />
           </a>
         </div>
+        <p class="hero__trust">
+          {site.location} · remote or relocation{site.resume && <> · <a href={site.resume}>Résumé (PDF)</a></>}
+        </p>
       </div>
 
-      <dl class="facts" data-hero-group>
-        {
-          facts.map((f) => (
-            <div>
-              <dt><Icon name={f.icon} />{f.label}</dt>
-              <dd>{f.value}</dd>
+      {
+        fpPost && (
+          <a class="hero__visual" href={`/blog/${fpPost.id}`} aria-label={`Read: ${fpPost.data.title}`}>
+            <span class="hero__caption">
+              From the blog: functional error handling in Dart
+              <Icon name="arrow-right" />
+            </span>
+            <div class="sample">
+              <Code code={dartSample} lang="dart" themes={{ light: 'github-light', dark: 'github-dark-default' }} defaultColor={false} />
             </div>
-          ))
-        }
-      </dl>
-    </section>
+          </a>
+        )
+      }
+    </div>
+  </div>
 
-    <Section id="work" title="Selected work" aside="All projects" href="/work">
+  <div class="wrap">
+    <dl class="proof">
+      {
+        proof.map((p) => (
+          <div data-reveal>
+            <dd>{p.value} <span>{p.unit}</span></dd>
+            <dt>{p.note}</dt>
+          </div>
+        ))
+      }
+    </dl>
+
+<Section id="work" title="Selected work" aside="All projects" href="/work">
       {spotlight && <ProjectCard project={spotlight} spotlight />}
       <div class="projects">
         {more.map((project) => <ProjectCard project={project} />)}
@@ -167,11 +192,11 @@ const facts = [
 
     <section class="cta" data-reveal aria-labelledby="cta-title">
       <h2 id="cta-title">Have a role or a product <span class="hl">in mind?</span></h2>
-      <p>I'm looking for a full-time engineering role. Email is the fastest way to reach me.</p>
+      <p>I'm looking for a full-time engineering role. Email is the fastest way to reach me, at {site.email}.</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href={`mailto:${site.email}`}>
           <Icon name="mail" />
-          {site.email}
+          Email me about a role
         </a>
         <a class="btn" href="/contact">Other ways to reach me</a>
       </div>

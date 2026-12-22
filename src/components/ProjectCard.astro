@@ -8,7 +8,7 @@ interface Props {
   spotlight?: boolean;
 }
 const { project, spotlight = false } = Astro.props;
-const { title, tagline, tags, links } = project.data;
+const { title, tagline, tags, links, command } = project.data;
 const [primary, ...rest] = links;
 ---
 
@@ -19,6 +19,20 @@ const [primary, ...rest] = links;
     <p>{tagline}</p>
     <p class="project__tech">{tags.join(' · ')}</p>
   </div>
+  {
+    spotlight && command && (
+      <div class="project__aside">
+        <p class="project__aside-label">Pull the image</p>
+        <div class="project__cmd">
+          <code><span aria-hidden="true">$</span> {command}</code>
+          <button type="button" class="project__copy" data-copy={command} aria-label="Copy command">
+            <Icon name="copy" />
+          </button>
+        </div>
+        <p class="project__aside-note">linux/amd64 · linux/arm64</p>
+      </div>
+    )
+  }
   <div class="project__links">
     {
       primary ? (
